@@ -10,7 +10,7 @@ cask "emblem" do
   desc "Custom icons for Finder sidebar folders"
   homepage "https://github.com/kevincorvallis/Emblem"
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Emblem.app"
 
