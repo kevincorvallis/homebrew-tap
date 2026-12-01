@@ -24,12 +24,14 @@ jobs:
       HOMEBREW_NO_ANALYTICS: '1'
       HOMEBREW_DEVELOPER: '1'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Verify release and update package
         env:
           PACKAGE: ${{ inputs.package }}
           VERSION: ${{ inputs.version }}
         run: python3 scripts/update-release.py "$PACKAGE" "$VERSION"
+      - name: Test release validation
+        run: python3 -m unittest discover -s tests -v
       - name: Register checkout as the tap
         run: |
           tap_dir="$(brew --repository)/Library/Taps/kevincorvallis/homebrew-tap"
@@ -42,7 +44,7 @@ jobs:
         run: brew audit --strict --online --tap kevincorvallis/tap
       - name: Prepare review patch
         run: git diff -- Casks Formula audit_exceptions > release-update.patch
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: release-update
           path: release-update.patch

@@ -20,11 +20,37 @@ PACKAGES = {
     "thanos-review": ("thanos", "thanos-{version}.zip", "Formula/thanos-review.rb"),
 }
 VERSION = re.compile(r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?")
+RELEASE_HOSTS = frozenset({
+    "api.github.com", "github.com", "release-assets.githubusercontent.com",
+    "objects.githubusercontent.com",
+})
+
+
+def validate_url(url):
+    if any(ord(char) <= 32 or ord(char) == 127 for char in url):
+        raise ValueError("The release URL contains a control character or space")
+    parsed = urllib.parse.urlsplit(url)
+    if (parsed.scheme != "https" or parsed.hostname not in RELEASE_HOSTS
+            or parsed.username is not None or parsed.password is not None
+            or parsed.port not in (None, 443) or parsed.fragment):
+        raise ValueError("Expected an HTTPS URL on a GitHub release host")
+    return url
+
+
+class ReleaseRedirectHandler(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        validate_url(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def valid_version(version):
+    return len(version) <= 64 and VERSION.fullmatch(version) is not None
 
 
 def request(url):
-    return urllib.request.urlopen(
-        urllib.request.Request(url, headers={"User-Agent": "kevincorvallis-homebrew-tap"}), timeout=60
+    opener = urllib.request.build_opener(ReleaseRedirectHandler())
+    return opener.open(
+        urllib.request.Request(validate_url(url), headers={"User-Agent": "kevincorvallis-homebrew-tap"}), timeout=60
     )
 
 
@@ -40,7 +66,7 @@ def main():
     parser.add_argument("package", choices=PACKAGES)
     parser.add_argument("version", help="Release version without the leading v")
     args = parser.parse_args()
-    if not VERSION.fullmatch(args.version):
+    if not valid_version(args.version):
         parser.error("Use a version such as 0.2.5 or 0.1.0-beta.2, without a leading v")
 
     repo, template, relative = PACKAGES[args.package]
