@@ -14,7 +14,5 @@ cask "emblem" do
 
   app "Emblem.app"
 
-  zap trash: [
-    "~/Library/Application Support/Emblem",
-  ]
+  zap trash: "~/Library/Application Support/Emblem"
 end

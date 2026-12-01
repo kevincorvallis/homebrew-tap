@@ -1,0 +1,30 @@
+name: Check
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  packages:
+    runs-on: macos-latest
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_ANALYTICS: '1'
+      HOMEBREW_DEVELOPER: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Register checkout as the tap
+        run: |
+          tap_dir="$(brew --repository)/Library/Taps/kevincorvallis/homebrew-tap"
+          mkdir -p "$(dirname "$tap_dir")"
+          ln -s "$GITHUB_WORKSPACE" "$tap_dir"
+          brew trust kevincorvallis/tap
+      - name: Check Ruby style
+        run: brew style Casks/*.rb Formula/*.rb
+      - name: Audit packages
+        run: brew audit --strict --online --tap kevincorvallis/tap
+      - name: Check release downloads and checksums
+        run: |
+          brew fetch --cask kevincorvallis/tap/emblem kevincorvallis/tap/waystile kevincorvallis/tap/waystile-actions
+          brew fetch --build-from-source kevincorvallis/tap/thanos-review

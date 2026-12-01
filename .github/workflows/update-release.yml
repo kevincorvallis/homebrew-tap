@@ -1,0 +1,49 @@
+name: Update release
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package to update
+        required: true
+        type: choice
+        options: [emblem, waystile, waystile-actions, thanos-review]
+      version:
+        description: Existing release version, without a leading v
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: macos-latest
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+      HOMEBREW_NO_ANALYTICS: '1'
+      HOMEBREW_DEVELOPER: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify release and update package
+        env:
+          PACKAGE: ${{ inputs.package }}
+          VERSION: ${{ inputs.version }}
+        run: python3 scripts/update-release.py "$PACKAGE" "$VERSION"
+      - name: Register checkout as the tap
+        run: |
+          tap_dir="$(brew --repository)/Library/Taps/kevincorvallis/homebrew-tap"
+          mkdir -p "$(dirname "$tap_dir")"
+          ln -s "$GITHUB_WORKSPACE" "$tap_dir"
+          brew trust kevincorvallis/tap
+      - name: Check Ruby style
+        run: brew style Casks/*.rb Formula/*.rb
+      - name: Audit packages
+        run: brew audit --strict --online --tap kevincorvallis/tap
+      - name: Prepare review patch
+        run: git diff -- Casks Formula audit_exceptions > release-update.patch
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-update
+          path: release-update.patch
+          if-no-files-found: error
