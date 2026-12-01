@@ -25,6 +25,8 @@ jobs:
       HOMEBREW_DEVELOPER: '1'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
       - name: Verify release and update package
         env:
           PACKAGE: ${{ inputs.package }}
@@ -41,6 +43,8 @@ jobs:
       - name: Check Ruby style
         run: brew style Casks/*.rb Formula/*.rb
       - name: Audit packages
+        env:
+          HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
         run: brew audit --strict --online --tap kevincorvallis/tap
       - name: Prepare review patch
         run: git diff -- Casks Formula audit_exceptions > release-update.patch
