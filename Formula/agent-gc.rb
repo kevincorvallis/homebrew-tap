@@ -4,11 +4,11 @@ class AgentGc < Formula
   license "MIT"
 
   if Hardware::CPU.arm?
-    url "https://github.com/kevincorvallis/agent-gc/releases/download/v0.1.1/agent-gc-v0.1.1-aarch64-apple-darwin.tar.gz"
-    sha256 "0ad0aee78467b1e385cc61ede5dd700a099749874f03a6096dd41b1d67e4898b"
+    url "https://github.com/kevincorvallis/agent-gc/releases/download/v0.1.2/agent-gc-v0.1.2-aarch64-apple-darwin.tar.gz"
+    sha256 "954c0e4b2f826df0b0cda86f02ca22d9d92633ac9d20db590a2f7a1454d6d66f"
   else
-    url "https://github.com/kevincorvallis/agent-gc/releases/download/v0.1.1/agent-gc-v0.1.1-x86_64-apple-darwin.tar.gz"
-    sha256 "5627fed433098bcb17bccf8c7b2b1bf7740fdb86ebc6ca336e1378db7e50c61d"
+    url "https://github.com/kevincorvallis/agent-gc/releases/download/v0.1.2/agent-gc-v0.1.2-x86_64-apple-darwin.tar.gz"
+    sha256 "55fb59edf5b0e24ccdc239cf919a76fae4589504d51f5edce5c54c379c96f6bb"
   end
 
   depends_on :macos
