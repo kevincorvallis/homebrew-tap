@@ -13,10 +13,12 @@ The tap and the listed projects use the MIT license. Upstream copyright notices 
 | [Waystile](https://github.com/kevincorvallis/waystile) | `brew install --cask kevincorvallis/tap/waystile` | macOS 13+; beta |
 | [Waystile Actions](https://github.com/kevincorvallis/waystile) | `brew install --cask kevincorvallis/tap/waystile-actions` | macOS 13+; optional Waystile companion |
 | [Thanos](https://github.com/kevincorvallis/thanos) | `brew install kevincorvallis/tap/thanos-review` | macOS; separate Cursor CLI account |
+| [agent-gc](https://github.com/kevincorvallis/agent-gc) | `brew install kevincorvallis/tap/agent-gc` | macOS 12+ |
 
 Emblem adds custom Finder sidebar icons. Waystile sends links to your chosen browser or profile.
 Waystile Actions adds Safari, Share, Shortcuts, and Focus integrations; enable each in macOS after installation.
 Thanos runs independent Claude and Gemini reviews through Cursor. Homebrew supplies Python but does not install or authenticate Cursor.
+`agent-gc` scans and surgically cleans local macOS storage used by AI coding agents (Codex, Claude Code, Claude Desktop, and Cursor) with APFS-aware accounting and dry-run defaults.
 
 Thanos uses the package name `thanos-review` to coexist with Homebrew's unrelated `thanos` monitoring tool.
 These commands use this tap rather than Homebrew's main catalog.
@@ -58,6 +60,7 @@ brew upgrade --cask kevincorvallis/tap/emblem
 brew upgrade --cask kevincorvallis/tap/waystile
 brew upgrade --cask kevincorvallis/tap/waystile-actions
 brew upgrade kevincorvallis/tap/thanos-review
+brew upgrade kevincorvallis/tap/agent-gc
 ```
 
 Use `brew uninstall` with the same package name to remove it.
