@@ -18,7 +18,7 @@ The tap and the listed projects use the MIT license. Upstream copyright notices 
 Emblem adds custom Finder sidebar icons. Waystile sends links to your chosen browser or profile.
 Waystile Actions adds Safari, Share, Shortcuts, and Focus integrations; enable each in macOS after installation.
 Thanos runs independent Claude and Gemini reviews through Cursor. Homebrew supplies Python but does not install or authenticate Cursor.
-`agent-gc` scans and surgically cleans local macOS storage used by AI coding agents (Codex, Claude Code, Claude Desktop, and Cursor) with APFS-aware accounting and dry-run defaults.
+`agent-gc` shows how much space Codex, Claude Code, Claude Desktop and Cursor use, and previews what it can safely remove.
 
 Thanos uses the package name `thanos-review` to coexist with Homebrew's unrelated `thanos` monitoring tool.
 These commands use this tap rather than Homebrew's main catalog.
